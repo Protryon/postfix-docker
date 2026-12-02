@@ -1,7 +1,7 @@
-FROM debian:bookworm-slim AS installer
+FROM debian:trixie-slim AS installer
 WORKDIR /runtime
 
-RUN apt-get update && apt-get install opendkim=2.11.0~beta2-8 opendkim-tools=2.11.0~beta2-8 ca-certificates curl net-tools procps rsyslog -y && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install opendkim=2.11.0~beta2-9.1+b1 opendkim-tools=2.11.0~beta2-9.1+b1 ca-certificates curl net-tools procps rsyslog -y && rm -rf /var/lib/apt/lists/*
 
 COPY ./rsyslog.conf /etc/rsyslog.conf
 COPY ./start.sh /runtime/start.sh
